@@ -13,5 +13,5 @@
 | `ac3-offline-run.log` | AC3 | 外层闸生效时的全量运行输出 |
 | `ac3-offline-guard.json` | AC3 | 外层闸台账：越界尝试 0 次 |
 | `ac3-offline-guard-selftest.json` | AC3 | 外层闸自检台账：3 次越界全部被拦（证明闸是活的） |
-| `guard-audit.json` | AC3 | 内层闸台账：违规 0、放行建连 34 |
+| `guard-audit.json` | AC3 | 内层闸台账：违规 0、放行建连 36 |
 

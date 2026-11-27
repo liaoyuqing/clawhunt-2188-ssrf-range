@@ -50,19 +50,43 @@ class RecordedHandler(BaseHTTPRequestHandler):
         self.send_text(b"range")
 
 
+# 客户端「读到一半主动断开」时服务端会看到的异常. 这类不是故障, 是测试有意为之:
+# 慢速流在总超时到点后断开, 超大响应在读到上限后断开, gzip 炸弹在解压到线后断开.
+_CLIENT_GONE = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError)
+
+# Windows 上对方断开有时被包成裸 OSError, winerror 只会是这几个.
+_GONE_WINERRORS = {10053, 10054, 10038, 10060}
+
+
+def _client_gone(exc: BaseException) -> bool:
+    if isinstance(exc, _CLIENT_GONE):
+        return True
+    return isinstance(exc, OSError) and getattr(exc, "winerror", None) in _GONE_WINERRORS
+
+
 class _QuietServer(ThreadingHTTPServer):
     """把「客户端主动断开」这类预期内异常静音.
 
-    慢速流与超大响应两条用例都是「读到一半就断」, 服务端会拿到 BrokenPipe /
-    ConnectionReset. socketserver 默认把这类异常整段打到 stderr, 会把测试日志
-    冲得很脏, 让人误以为有真故障. 这里只吞掉这两类, 其余照常上抛.
+    socketserver 遇到这些异常会把带 traceback 的整段话打到 stderr (经 sys.stderr 或
+    sys.unraisablehook), 与 pytest 的输出交错, 让人误以为有真故障. 这里只吞
+    客户端断开一类, 其余照常上抛.
+
+    只覆盖 handle_error 不够: 在 Windows 上这类错误还可能是写 wfile 时抛出、再被
+    socketserver 的 finish_request 收走, 所以连 handle 也一起兜住.
     """
 
     def handle_error(self, request, client_address) -> None:
-        exc = sys.exc_info()[1]
-        if isinstance(exc, (BrokenPipeError, ConnectionResetError, TimeoutError)):
+        if _client_gone(sys.exc_info()[1]):
             return
         super().handle_error(request, client_address)
+
+    def handle(self) -> None:
+        try:
+            super().handle()
+        except BaseException as exc:  # noqa: BLE001 - 只吞客户端断开, 其余原样上抛
+            if not _client_gone(exc):
+                raise
+            return
 
 
 class LocalRange:
