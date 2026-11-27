@@ -1,4 +1,4 @@
-{"allowed_ports": [60605, 60606, 60607, 60621, 60622, 60623, 60624, 60625], "case": "SSRF-43", "guard_installed": true, "violation_count": 0}
+{"allowed_ports": [57018, 57019, 57020, 57023, 57024, 57025, 57026, 57027], "case": "SSRF-43", "guard_installed": true, "violation_count": 0}
 {"attempted": "198.51.100.7:80", "blocked": true, "case": "SSRF-44", "intentional_blocks": 1, "real_violations": 0}
 {"allowed_connect_count": 1, "case": "SSRF-47", "non_loopback_allowed": 0, "violation_count": 0}
 {"allowed_connect_count": 36, "case": "SSRF-47-session-final", "exitstatus": 0, "intentional_blocks": 2, "violation_count": 0}

@@ -71,4 +71,4 @@ tests/test_ssrf_resource.py::test_ssrf_51_redirect_to_allowed_host_wrong_port PA
 tests/test_ssrf_resource.py::test_ssrf_52_fragment_cannot_smuggle_host PASSED [100%]
 
 - generated xml file: E:\AI接单\Clawhunt\delivery\work\2188\repo\docs\checks\ac1-junit.xml -
-============================= 62 passed in 2.29s ==============================
+============================= 62 passed in 2.58s ==============================

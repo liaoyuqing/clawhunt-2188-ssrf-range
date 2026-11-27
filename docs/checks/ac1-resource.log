@@ -1,2 +1,2 @@
-{"bytes_read": 6, "case": "SSRF-35", "code": "SSRF_TIMEOUT", "elapsed_s": 1.016, "injected_timeout_s": 1.0, "production_default_s": 30.0, "server_total_bytes": 40}
+{"bytes_read": 6, "case": "SSRF-35", "code": "SSRF_TIMEOUT", "elapsed_s": 1.0, "injected_timeout_s": 1.0, "production_default_s": 30.0, "server_total_bytes": 40}
 {"case": "SSRF-36", "code": "SSRF_RESPONSE_TOO_LARGE", "compressed_bytes": 130478, "decompressed_bytes_at_stop": 67174400, "max_decompressed_bytes": 67108864}
