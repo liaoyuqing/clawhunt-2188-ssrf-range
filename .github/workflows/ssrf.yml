@@ -1,0 +1,43 @@
+name: ssrf-range
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install -r requirements.txt
+      - name: Offline guard self-test
+        env:
+          PYTHONPATH: scripts/offline_guard
+          OFFLINE_GUARD_LOG: docs/checks/ac3-offline-guard-selftest.json
+        run: python scripts/offline_guard/selftest.py
+      - name: Run attack suite under the offline guard
+        env:
+          PYTHONPATH: scripts/offline_guard:.
+          OFFLINE_GUARD_LOG: docs/checks/ac3-offline-guard.json
+        run: python -m pytest -v --junitxml=docs/checks/ac1-junit.xml
+      - name: Generate the report table
+        run: python tests/report_gen.py
+      - name: Fail if the guard ledger records a real outbound attempt
+        run: |
+          python - <<"PY"
+          import json, sys
+          data = json.load(open("docs/checks/ac3-offline-guard.json", encoding="utf-8"))
+          print("guard attempts:", data["count"])
+          sys.exit(0 if data["count"] == 0 else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ssrf-evidence
+          path: docs/

@@ -1,0 +1,2 @@
+{"case": "SSRF-30", "connect_targets": ["203.0.113.10:80"], "error_type": "FetchError", "internal_hits": 0, "resolve_count": 1, "resolve_script": [["203.0.113.10"], ["127.0.0.1"]], "url": "http://rebind.test/", "vetted_ip": "203.0.113.10"}
+{"body_has_secret": true, "case": "SSRF-31-negative-control", "connect_ip": "127.0.0.1", "internal_hits": 1, "resolve_count": 2, "status": 200, "vetted_ip": "203.0.113.10"}

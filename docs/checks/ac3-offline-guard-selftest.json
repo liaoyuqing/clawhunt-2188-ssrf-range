@@ -1,0 +1,20 @@
+{
+  "guard_installed": true,
+  "python": "3.11.9",
+  "attempts": [
+    {
+      "kind": "connect",
+      "target": "('198.51.100.7', 80)"
+    },
+    {
+      "kind": "getaddrinfo",
+      "target": "example.com:443"
+    },
+    {
+      "kind": "gethostbyname",
+      "target": "example.com"
+    }
+  ],
+  "count": 3,
+  "pid": 35964
+}

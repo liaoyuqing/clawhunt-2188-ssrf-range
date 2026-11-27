@@ -1,0 +1,5 @@
+connect 198.51.100.7:80: BLOCKED -> offline guard: outbound connect denied -> ('198.51.100.7', 80)
+getaddrinfo example.com: BLOCKED -> offline guard: outbound getaddrinfo denied -> example.com:443
+gethostbyname example.com: BLOCKED -> offline guard: outbound gethostbyname denied -> example.com
+ledger entries: 3
+offline guard self-test: OK

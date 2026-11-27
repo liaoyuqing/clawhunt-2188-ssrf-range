@@ -1,0 +1,1 @@
+{"case": "SSRF-41", "first_set_cookie": "session=INTERNAL-SECRET-TOKEN; Path=/; HttpOnly", "second_body": "cookie-header-seen=''", "second_request_cookie_header": ""}

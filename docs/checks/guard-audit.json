@@ -1,0 +1,16 @@
+{
+  "exitstatus": 0,
+  "violation_count": 0,
+  "violations": [],
+  "allowed_connect_count": 36,
+  "allowed_ports": [
+    49191,
+    49192,
+    49193,
+    62527,
+    62528,
+    62529,
+    62530,
+    62531
+  ]
+}
